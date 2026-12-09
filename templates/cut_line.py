@@ -66,7 +66,7 @@ def main(spec, out):
             if b is not None:
                 d = round((v - b) * 100)
                 if d != 0:
-                    ax.text(cx, topy - 2, f"{'▲' if d > 0 else '▼'}{abs(d)}", ha="center", va="center", fontsize=px(17),
+                    ax.text(cx, topy - 2, f"{'▲' if d > 0 else '▼'}{abs(d)}%", ha="center", va="center", fontsize=px(17),
                             color=T["positive-text"] if d > 0 else T["negative-text"], weight="medium")
             ax.text(cx, base + 30, f"{r['pts']} pts", color=T["text-2"], fontsize=px(21), ha="center", va="center")
     fig.savefig(out, dpi=100, facecolor=T["page"])

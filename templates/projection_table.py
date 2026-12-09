@@ -68,7 +68,7 @@ def main(spec, out):
                 if abs(d) < 0.05:
                     continue
                 pos_ = (d > 0) != bool(c.get("invert"))
-                ax.text(c0 + (j + 0.5) * cw, y, f"{'+' if d > 0 else '−'}{abs(d):.1f}", ha="center", va="center",
+                ax.text(c0 + (j + 0.5) * cw, y, f"{'+' if d > 0 else '−'}{abs(d):.1f}%", ha="center", va="center",
                         fontsize=px(20), weight="semibold", color=T["positive-text"] if pos_ else T["negative-text"],
                         bbox=dict(boxstyle="round,pad=0.3", fc=T["positive-tint"] if pos_ else T["negative-tint"], ec="none"))
                 continue
