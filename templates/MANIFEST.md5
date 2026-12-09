@@ -1,5 +1,6 @@
 9814eb41d1cc48dc9163601dc97a536f  brand.py
 d8dc076b82169bfbf0b9aca499394936  change_card.py
+0495f6bc5e291a15656fd161ee5eb0a2  cut_line.py
 735f3cd0456b1e3d20012bbec9d0957a  dc_card.py
 47fba7308288c848d4d9919d59f5e379  dc_x.py
 2899d775661ced8f17079c0a335cb3fe  dc_x_example.json
@@ -9,7 +10,7 @@ fa56d292cc231c1a683635599c1be071  leaderboard.py
 41c894183c7b3b969a5be6bb9aa35cab  logo_wordmark.png.b64
 91e3d5ffc61e18c5b66a02bab8b5c177  model_check.py
 03bd7a030547085776963a08bb5e6e64  model_check.sql
-6080064bf821d4948c7c3ad8a6c9eb41  news_sim.py
+c0eb1c41d84c6748fc2aa67d6c5c5ec5  news_sim.py
 3313a5b8a10ecaae80585c2d31f62ea9  projection_table.py
 4034e6592cbc5254efab349dc8d4470e  race_timeline.py
 7dc9e0353cc3d9acf1a394c039cb7544  race_timeline.sql

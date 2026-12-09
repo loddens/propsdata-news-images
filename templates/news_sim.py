@@ -13,7 +13,9 @@ input.json:
   "track":[home_id,away_id],                      # valfritt: ger sannolikheter per utfall för den matchen
   "points_dist": true,                            # valfritt: slutpoängsfördelning per lag (lagprofil, "hur många poäng behöver X")
   "ko_pairs": true, "ko_top": 5,                  # valfritt (36-lags ligafas CL/EL/ECL): mest troliga playoff- och åttondelsmöten
-  "clinch": {"line": 24, "round": [[h,a],...]}    # valfritt: matematiskt säkrat/utslaget mot gränsen nu och efter omgången
+  "clinch": {"line": 24, "round": [[h,a],...]},   # valfritt: matematiskt säkrat/utslaget mot gränsen nu och efter omgången
+  "cut_by_points": [8, 24],                       # valfritt: per gräns L och slutpoäng v andelen lag med v poäng som når plats <= L
+  "damp": 2.5                                     # valfritt (UEFA-ligafasen enligt notes): förväntade mål över 2,5 dämpas
 }
 Utdata: per lag p_pos (fördelning), p_title, p_top4, p_top6, p_bottom3, exp_rank; och om track: samma per utfall (home/draw/away);
 points_dist {lag_id: {poäng: andel}}; ko {playoff, round_of_16}: top (mest troliga möten totalt) och by_team (vanligaste motståndare);
@@ -28,6 +30,9 @@ def play(rng, c, ah, dh, aa, da):
     la = np.exp(c['base'] + aa - dh)
     m, s = lh + la, (lh - la) * c['k']
     lh, la = np.maximum((m + s) / 2, 0.03), np.maximum((m - s) / 2, 0.03)
+    dp = c.get('damp')   # UEFA-ligafas (uefa.py): förväntade mål över dp dämpas till dp + (x-dp)/2
+    if dp:
+        lh = np.where(lh > dp, dp + (lh - dp) / 2, lh); la = np.where(la > dp, dp + (la - dp) / 2, la)
     d = c.get('dispersion')
     if d is not None and d < 200:
         lh = lh * rng.gamma(d, 1 / d, size=lh.shape)
@@ -100,6 +105,14 @@ def run(c, seed=1):
     if c.get('points_dist'):
         res['points_dist'] = {T[i]['id']: {int(v): round(float(k_) / N, 4) for v, k_ in zip(*np.unique(P[:, i], return_counts=True))}
                               for i in range(n)}
+    if c.get('cut_by_points'):   # gränsen per poäng: andel simulerade lag med en viss slutpoäng som når plats <= L
+        Pf = P.ravel(); res['cut_by_points'] = {}
+        for L in c['cut_by_points']:
+            inn = (pos <= int(L)).ravel(); d = {}
+            for v, k_ in zip(*np.unique(Pf, return_counts=True)):
+                if k_ >= N * 0.002:
+                    d[int(v)] = dict(p=round(float(inn[Pf == v].mean()), 4), share=round(float(k_) / (N * n), 4))
+            res['cut_by_points'][str(L)] = d
     if c.get('ko_pairs') and n >= 24:
         res['ko'] = ko_pairs(rng, c, T, order, A, D, rows, N, int(c.get('ko_top', 5)))
     if cl:
