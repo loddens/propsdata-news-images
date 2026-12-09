@@ -1,7 +1,8 @@
 """Change card (X format, 1200x1500): how one result moved the chances, before -> after.
 For scenario tweets (prepare one image per outcome before kick-off) and outright changes after matches.
 Top: the result (crests + score) as a scoreboard. Below: one row per team/metric with a grey bar (before),
-a coloured bar (after), the after value and a +/- pill.
+a coloured bar (after), the after value and a +/- pill in percentage points shown with % (user 9 Dec).
+CL/EL/ECL: only top-8 and top-24 rows – never 'win the competition' (user 9 Dec).
 Minimal text; the story goes in the tweet.
 
 Spec (JSON):
@@ -76,7 +77,7 @@ def render(s, out):
         bg.text(bx + bw + 24, by, pct(a), color=T["text"], fontsize=px(36 * k), weight="bold", va="center",
                 family=DISPLAY)
         d = (a - b) * 100
-        bg.text(x0 + aw - 28, by, f"{'+' if d > 0 else '−'}{abs(d):.0f}", ha="right", va="center", fontsize=px(22 * k),
+        bg.text(x0 + aw - 28, by, f"{'+' if d > 0 else '−'}{abs(d):.0f}%", ha="right", va="center", fontsize=px(22 * k),
                 weight="semibold", color=T["positive-text"] if good_move else T["negative-text"],
                 bbox=dict(boxstyle="round,pad=0.35", fc=T["positive-tint"] if good_move else T["negative-tint"], ec="none"))
         bg.text(bx, by + bh / 2 + 10, f"before {pct(b)}", color=T["text-3"], fontsize=px(16 * k), va="top")
