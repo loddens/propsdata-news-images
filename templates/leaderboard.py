@@ -3,7 +3,7 @@ Usage: python3 leaderboard.py spec.json out.png
 spec: {fmt?: "tall", chip, kicker, title, subtitle, date, value_label, mid_label?,
        mode: "share"|"diverging", value_fmt?: "{:.1f}%", unit?: "pp" (diverging changes in a chance -> "+18.7%"),
        flag?: "gb-eng", bar?: "bad" (red bars, e.g. relegation),
-       rows: [{name, team_id? (crest from logos/<id>.png) | flag? (flags/<code>.png), sub?, mid?, value, extra?}]}
+       rows: [{rank? (shown number, default position), name, team_id? (crest from logos/<id>.png) | flag? (flags/<code>.png), sub?, mid?, value, extra?}]}
 share: value 0..1 drawn as bar of the full width, label as %.  diverging: +/- around 0 (green/red).
 Changes in a chance (percentage points) ALWAYS with value_fmt "{:+.1f}%" so the right column shows e.g. "+18.7%" (user 9 Dec).
 """
@@ -43,7 +43,7 @@ def main(spec, out):
         y = 36 + rh * (i + 0.5)
         if i:
             ax.axhline(36 + rh * i, color=T["hairline"], lw=1)
-        ax.text(0, y, str(i + 1), color=T["text-3"], fontsize=px(20), va="center")
+        ax.text(0, y, str(r.get("rank", i + 1)), color=T["text-3"], fontsize=px(20), va="center")
         nx = 44
         cr = _asset("logos", r.get("team_id")) if r.get("team_id") is not None else _asset("flags", r.get("flag"))
         if cr is not None:
