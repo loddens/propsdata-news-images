@@ -9,7 +9,9 @@ Spec (JSON):
 { "fmt": "x", "flag": "gb-eng", "chip": "Premier League", "title": "Chance of relegation", "date": "3 Dec 2026",
   "result": {"home": "Tottenham", "home_id": 33, "away": "Fulham", "away_id": 43, "score": "0–1"},   # optional
   "rows": [{"name": "Fulham", "team_id": 43, "metric": "Relegated", "before": 0.17, "after": 0.10,
-            "good": false}, ...] }        # good=false: a fall is green (e.g. relegation)
+            "good": false, "market": {"p": 0.41, "odds": 2.18}}, ...] }   # good=false: a fall is green (e.g. relegation)
+  market (optional): bookmakers' chance with the margin removed (both sides of the market) + the odds; adds 18+ to the
+  footer; bold when it differs 5+ pp from our number. No fair odds, no call to bet.
 Usage: python change_card.py spec.json out.png
 """
 import json, os, sys
@@ -30,7 +32,7 @@ def pct(v):
 
 def render(s, out):
     fig, area, sc = frame(s.get("fmt", "x"), s.get("chip", ""), s.get("kicker", ""), s["title"], s.get("subtitle", ""),
-                          s.get("date", ""), odds=False, flag=_asset("flags", s.get("flag")))
+                          s.get("date", ""), odds=any(r.get("market") for r in s["rows"]), flag=_asset("flags", s.get("flag")))
     W, H = fig.get_size_inches() * 100
     bg = fig.axes[0]
     x0, ytop, aw, ah = area[0] * W, (1 - area[1] - area[3]) * H, area[2] * W, area[3] * H
@@ -81,6 +83,13 @@ def render(s, out):
                 weight="semibold", color=T["positive-text"] if good_move else T["negative-text"],
                 bbox=dict(boxstyle="round,pad=0.35", fc=T["positive-tint"] if good_move else T["negative-tint"], ec="none"))
         bg.text(bx, by + bh / 2 + 10, f"before {pct(b)}", color=T["text-3"], fontsize=px(16 * k), va="top")
+        m = row.get("market")   # bookmakers' chance (margin removed) + odds, shown beside our number (user 9 Dec)
+        if m:
+            gap_pp = (m["p"] - a) * 100
+            hi = abs(gap_pp) >= 5
+            bg.text(bx + bw, by + bh / 2 + 10, f"Bookmakers {pct(m['p'])} ({m['odds']:.2f})", ha="right", va="top",
+                    fontsize=px(16 * k), weight="semibold" if hi else "normal",
+                    color=T["text"] if hi else T["text-3"])
     fig.savefig(out, dpi=100, facecolor=T["page"])
 
 
