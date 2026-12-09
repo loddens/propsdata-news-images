@@ -1,6 +1,6 @@
 """Season projection table, PropsData poster style (tall 1200x1500).
 Usage: python3 projection_table.py spec.json out.png
-spec: {fmt?: "x", flag?: "gb-eng", chip, kicker, title, subtitle, date, columns: [{label, from, to, kind: "good"|"bad"}],
+spec: {fmt?: "x", flag?: "gb-eng", start? (row number offset for part 2 of a split table), chip, kicker, title, subtitle, date, columns: [{label, from, to, kind: "good"|"bad"}],
        teams: [{team, team_id? (crest from logos/<id>.png), pts, pos: {"1": p, ...}, prev?: {"1": p, ...}, market?: {"Title": p}}]}
 Column kinds: "good"/"bad" = probability cells (tint by size, empty under 0.1 %),
 "change" = change in percentage points vs prev for positions from..to (green/red pill; "invert": true for bad outcomes like relegation, so a rise is red),
@@ -49,7 +49,7 @@ def main(spec, out):
         y = 36 + rh * (i + 0.5)
         if i:
             ax.axhline(36 + rh * i, color=T["hairline"], lw=1)
-        ax.text(0, y, str(i + 1), color=T["text-3"], fontsize=px(20), va="center")
+        ax.text(0, y, str(i + 1 + s.get("start", 0)), color=T["text-3"], fontsize=px(20), va="center")
         cr = _asset("logos", t.get("team_id"))
         nx = 40
         if cr is not None:
