@@ -1,10 +1,11 @@
 """Leaderboard with thin bars, PropsData poster style (tall by default).
 Usage: python3 leaderboard.py spec.json out.png
 spec: {fmt?: "tall", chip, kicker, title, subtitle, date, value_label, mid_label?,
-       mode: "share"|"diverging", value_fmt?: "{:.1f}%",
+       mode: "share"|"diverging", value_fmt?: "{:.1f}%", unit?: "pp" (diverging changes in a chance -> "+18.7%"),
        flag?: "gb-eng", bar?: "bad" (red bars, e.g. relegation),
        rows: [{name, team_id? (crest from logos/<id>.png) | flag? (flags/<code>.png), sub?, mid?, value, extra?}]}
 share: value 0..1 drawn as bar of the full width, label as %.  diverging: +/- around 0 (green/red).
+Changes in a chance (percentage points) ALWAYS with value_fmt "{:+.1f}%" so the right column shows e.g. "+18.7%" (user 9 Dec).
 """
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +38,7 @@ def main(spec, out):
     ax.text(aw, 14, s.get("value_label", ""), color=T["text-3"], fontsize=px(18), va="center", ha="right")
     mode = s.get("mode", "share")
     vmax = max(abs(r["value"]) for r in rows) if mode == "diverging" else 1
-    fmt = s.get("value_fmt", "{:.1f}%" if mode == "share" else "{:+.1f}")
+    fmt = s.get("value_fmt", "{:.1f}%" if mode == "share" else ("{:+.1f}%" if s.get("unit") == "pp" else "{:+.1f}"))
     for i, r in enumerate(rows):
         y = 36 + rh * (i + 0.5)
         if i:
