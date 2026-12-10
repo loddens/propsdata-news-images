@@ -45,7 +45,7 @@ def main(spec, out):
         aw, ah = inner[2] * W, inner[3] * H
         ax.set_xlim(0, aw); ax.set_ylim(ah, 0)
         ax.text(0, 12, pnl["label"], color=T["text"], fontsize=px(26), weight="bold", va="center")
-        if k == 0:
+        if k == 0 and any(r.get("before") is not None for pp in pans for r in pp["rows"]):
             ax.plot([aw - 250, aw - 205], [12, 12], color=T["text-2"], lw=2.4, ls=(0, (3, 2)))
             ax.text(aw - 195, 12, s.get("before_label", "Before"), color=T["text-2"], fontsize=px(18), va="center")
         rows = pnl["rows"]; n = len(rows)
