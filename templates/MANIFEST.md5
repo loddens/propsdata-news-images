@@ -13,6 +13,7 @@
 91e3d5ffc61e18c5b66a02bab8b5c177  model_check.py
 03bd7a030547085776963a08bb5e6e64  model_check.sql
 c0eb1c41d84c6748fc2aa67d6c5c5ec5  news_sim.py
+a12b3259a0257b11b3e89366895b7acb  projection_2col.py
 6a897a19c8a4eee094b1651876ee75ed  projection_table.py
 4034e6592cbc5254efab349dc8d4470e  race_timeline.py
 7dc9e0353cc3d9acf1a394c039cb7544  race_timeline.sql
