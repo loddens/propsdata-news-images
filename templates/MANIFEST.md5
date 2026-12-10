@@ -1,5 +1,7 @@
 9814eb41d1cc48dc9163601dc97a536f  brand.py
 3e584d77dc18d98edc9d2347eca05a1c  change_card.py
+1e04809bdfd288260605992565e28284  cooked.py
+0b48f128ad4b42459c1d2c6554905cb8  crest_scatter.py
 5732757728394cc872b18d883101ab8f  cut_line.py
 735f3cd0456b1e3d20012bbec9d0957a  dc_card.py
 47fba7308288c848d4d9919d59f5e379  dc_x.py
@@ -11,15 +13,14 @@
 91e3d5ffc61e18c5b66a02bab8b5c177  model_check.py
 03bd7a030547085776963a08bb5e6e64  model_check.sql
 c0eb1c41d84c6748fc2aa67d6c5c5ec5  news_sim.py
+6a897a19c8a4eee094b1651876ee75ed  projection_table.py
 4034e6592cbc5254efab349dc8d4470e  race_timeline.py
 7dc9e0353cc3d9acf1a394c039cb7544  race_timeline.sql
+f8833dd34726d5a0b021c4d424a97a25  stakes_grid.py
 abca643318985dc9599961dc3f90342a  table_chart.py
 91c21f59ccd3f006a511f6e14251be41  uefa_data.csv
 f776fbfd0ae0dc96b439196413599b64  uefa_sim.py
 544159eff87bab5b60cb01baa5756edd  uefa_teams.json
+af3f0638bdfc55579dd607c4a4066121  what_if_card.py
 1e20d43bad1e957b99a44b56f1a1f68c  xpts_chart.py
 b390daf54830cc8d7a3cdff50a0c9ab0  xpts_pinnacle.sql
-1e04809bdfd288260605992565e28284  cooked.py
-f8833dd34726d5a0b021c4d424a97a25  stakes_grid.py
-af3f0638bdfc55579dd607c4a4066121  what_if_card.py
-6a897a19c8a4eee094b1651876ee75ed  projection_table.py
