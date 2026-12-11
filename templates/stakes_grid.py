@@ -8,7 +8,8 @@ Spec (JSON):
 { "fmt": "x", "flag": "eu", "chip": "Champions League, matchday 6", "kicker": "..", "title": "..", "subtitle": "..",
   "date": "9 Dec 2026",
   "rows": [{"name": "Inter", "team_id": 2697, "sub": "at Dortmund", "line": "Top 8",
-            "now": 0.445, "win": 0.77, "draw": 0.382, "loss": 0.166}, ...] }
+            "now": 0.445, "win": 0.77, "draw": 0.382, "loss": 0.166, "good": true}, ...] }
+  good=false (e.g. relegation): a fall is shown green; the W–L pill shows the absolute gap.
 Usage: python3 stakes_grid.py spec.json out.png
 """
 import json, os, sys
@@ -80,10 +81,10 @@ def main(spec, out):
                 rbox(ax, cx - cw / 2, y - ch / 2, cw, ch, T["fill"], 8)
                 ax.text(cx, y, pct(v), color=T["text"], fontsize=px(23), va="center", ha="center", weight="bold")
             else:
-                d = v - r["now"]
+                d = (v - r["now"]) * (1 if r.get("good", True) else -1)   # good=false: a fall is green (relegation)
                 col = T["positive-text"] if d >= 0.005 else (T["negative-text"] if d <= -0.005 else T["text-2"])
                 ax.text(cx, y, pct(v), color=col, fontsize=px(23), va="center", ha="center", weight="semibold")
-        g = round((r["win"] - r["loss"]) * 100)
+        g = round(abs(r["win"] - r["loss"]) * 100)
         pw = 76
         rbox(ax, cx_gap - pw / 2, y - ch * 0.42, pw, ch * 0.84, T["bookmaker"] if g >= 40 else T["fill"], 8)
         ax.text(cx_gap, y, f"{g}%", color=T["page"] if g >= 40 else T["text"], fontsize=px(20), va="center",

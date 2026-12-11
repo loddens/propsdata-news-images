@@ -18,7 +18,7 @@ c0eb1c41d84c6748fc2aa67d6c5c5ec5  news_sim.py
 4034e6592cbc5254efab349dc8d4470e  race_timeline.py
 7dc9e0353cc3d9acf1a394c039cb7544  race_timeline.sql
 c5e12cdb2aee016ef36e408efc484cbc  root_for.py
-f8833dd34726d5a0b021c4d424a97a25  stakes_grid.py
+6abdc83e82ba74990071d0a178890340  stakes_grid.py
 abca643318985dc9599961dc3f90342a  table_chart.py
 91c21f59ccd3f006a511f6e14251be41  uefa_data.csv
 f776fbfd0ae0dc96b439196413599b64  uefa_sim.py
