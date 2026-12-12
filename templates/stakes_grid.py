@@ -10,6 +10,8 @@ Spec (JSON):
   "rows": [{"name": "Inter", "team_id": 2697, "sub": "at Dortmund", "line": "Top 8",
             "now": 0.445, "win": 0.77, "draw": 0.382, "loss": 0.166, "good": true}, ...] }
   good=false (e.g. relegation): a fall is shown green; the W–L pill shows the absolute gap.
+  Optional "col_labels": ["Now","Fenerbahçe win","Draw","Trabzonspor win"] + "gap_label": "Swing" when every row is
+  the same match seen from all sides (win = first outcome, loss = last); added 12 Dec 2026.
 Usage: python3 stakes_grid.py spec.json out.png
 """
 import json, os, sys
@@ -51,13 +53,14 @@ def main(spec, out):
     rh = (ah - head) / n
     # columns
     cx_line = aw * 0.40
-    cols = [("Now", aw * 0.51), ("Win", aw * 0.62), ("Draw", aw * 0.73), ("Loss", aw * 0.84)]
+    labs = s.get("col_labels") or ["Now", "Win", "Draw", "Loss"]   # optional: e.g. one match's outcomes for every row
+    cols = list(zip(labs, (aw * 0.51, aw * 0.62, aw * 0.73, aw * 0.84)))
     cx_gap = aw - 46
     ax.text(0, 16, s.get("name_label", "Club"), color=T["text-3"], fontsize=px(18), va="center")
     ax.text(cx_line, 16, "Chance of", color=T["text-3"], fontsize=px(18), va="center", ha="center")
     for lab, cx in cols:
         ax.text(cx, 16, lab, color=T["text-3"], fontsize=px(18), va="center", ha="center")
-    ax.text(cx_gap, 16, "W–L", color=T["text-3"], fontsize=px(18), va="center", ha="center")
+    ax.text(cx_gap, 16, s.get("gap_label", "W–L"), color=T["text-3"], fontsize=px(18), va="center", ha="center")
     cw = aw * 0.095
     bb = ax.get_position()
     for i, r in enumerate(rows):
