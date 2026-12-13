@@ -9,7 +9,7 @@ Premier League: the backtest series follows the sweep (assumed City sanction) - 
 Spec (JSON):
 { "chip": "Serie A", "title": "Top 4 chances", "date": "2 Dec 2026", "flag": "flags/it.png",
   "teams": [{"name": "Inter", "crest": "logos/2697.png", "points": [["2026-08-24", 0.887], ...],
-             "main": true}, ...],          # main = coloured line with crest; others faint
+             "main": true, "end_label": "100%"}, ...],  # end_label optional (decided races); main = coloured line with crest; others faint
   "table": [{"pos": 1, "name": "Lazio", "crest": "logos/2699.png", "pts": 35}, ...],   # optional, max 6
   "pct_axis": true,
   "unit": "pts" }   # optional: cumulative points instead of %; teams/table rows without crest show "short" (name)
@@ -111,6 +111,8 @@ def render(s, out, fmt="x"):
             lbl = f"{yv:.0f}" + ("" if t.get("crest") else f"  {t.get('short', t['name'])}")
         else:
             lbl = f"{yv:.0f}%" if 1 <= yv <= 99 else ("<1%" if yv < 1 else ">99%")
+            if t.get("end_label"):
+                lbl = t["end_label"]   # e.g. "100%" or "Champions" once a race is decided
             if not t.get("crest"):
                 lbl += f"  {t.get('short', t['name'])}"
         fig.text((cx + (20 + isz if t.get("crest") else 14)) / W, 1 - cy / H, lbl, color=c, fontsize=px(20), weight="bold", va="center",
