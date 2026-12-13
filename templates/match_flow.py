@@ -4,7 +4,7 @@ similar games below (e.g. other three-goal leads that were not held). Story goes
 Spec (JSON):
 { "fmt": "x", "chip": "LaLiga, matchday 16", "kicker": "...", "title": "...", "subtitle": "...", "date": "12 Dec 2026",
   "home": "Levante", "home_id": 2849, "away": "Alaves", "away_id": 2885, "score": "3-3",
-  "max_min": 105,
+  "max_min": 105, "levels": 2, "level_step": 46,   # optional: levels 3 + smaller step for goal-heavy games
   "goals": [{"min": 5, "home": true, "label": "Ratkov", "score": "1-0", "tag": ""}, ...],   # tag e.g. "pen"
   "list_title": "Three-goal leads not held, top-5 leagues",
   "list": [{"home": "Frosinone", "home_id": 2801, "away": "Inter", "away_id": 2697, "score": "4-4",
@@ -58,20 +58,22 @@ def render(s, out):
         bg.plot([pos(m)] * 2, [ty - 8 * sc, ty + 8 * sc], color=T["text-3"], lw=2 * sc, zorder=6)
         bg.text(pos(m), ty + 14 * sc, lab, color=T["text-3"], fontsize=px(15), ha="center", va="top")
     last = {True: -99, False: -99}; alt = {True: 0, False: 0}
+    lv = int(s.get("levels", 2)); step = s.get("level_step", 46)   # 3 levels for busy games
     for g in s["goals"]:
         x = pos(g["min"])
         up = g["home"]
-        alt[up] = (alt[up] + 1) % 2 if pos(g["min"]) - pos(last[up]) < 115 else 0
+        alt[up] = (alt[up] + 1) % lv if pos(g["min"]) - pos(last[up]) < 115 else 0
         last[up] = g["min"]
         col = T["text"] if up else T["bookmaker"]
         dy = -1 if up else 1
-        y1 = ty + dy * (36 + 46 * alt[up]) * sc
+        y1 = ty + dy * (36 + step * alt[up]) * sc
         bg.plot([x, x], [ty, y1], color=col, lw=2.5 * sc, zorder=7)
         bg.scatter([x], [ty], s=(16 * sc) ** 2, color=col, zorder=8, edgecolors=T["panel"], linewidths=2)
         txt = g["score"] + (" pen" if g.get("tag") == "pen" else "")
         ha = "right" if x > lx1 - 60 * sc else "center"
         bg.text(x, y1 + dy * 6 * sc, txt, color=col, fontsize=px(20), weight="bold", ha=ha,
-                va="bottom" if up else "top", family=DISPLAY)
+                va="bottom" if up else "top", family=DISPLAY, zorder=9,
+                bbox=dict(facecolor=T["panel"], edgecolor="none", pad=1.5))
         if g.get("label"):
             bg.text(x, y1 + dy * 34 * sc, g["label"], color=T["text-3"], fontsize=px(15), ha=ha,
                     va="bottom" if up else "top")
