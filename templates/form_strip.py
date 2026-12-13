@@ -5,7 +5,7 @@ Minimal text; the story goes in the tweet.
 Spec (JSON):
 { "fmt": "x", "flag": "gb-eng", "chip": "Premier League", "title": "Crystal Palace, last 10 league games",
   "crest": 7, "date": "3 Dec 2026",
-  "big": {"value": "7", "label": "defeats in a row"},          # optional
+  "big": {"value": "7", "label": "defeats in a row", "good": false},  # optional; good=true -> green number
   "games": [{"date": "2026-12-02", "opp": "Chelsea", "opp_id": 38, "home": false, "gf": 1, "ga": 2}, ...]  # newest first
 }
 Crest/opp_id = PropsData team id -> logos/<id>.png. Usage: python form_strip.py spec.json out.png
@@ -32,9 +32,9 @@ def render(s, out):
     if s.get("big"):
         bh = 190 * sc / 1.3
         rbox(bg, x0, y, aw, bh, T["panel"], 16)
-        bg.text(x0 + 40, y + bh / 2, s["big"]["value"], color=T["negative-text"], fontsize=px(110), weight="bold",
+        bg.text(x0 + 40, y + bh / 2, s["big"]["value"], color=T["positive-text"] if s["big"].get("good") else T["negative-text"], fontsize=px(110), weight="bold",
                 va="center", family=DISPLAY)
-        bg.text(x0 + 40 + 150 * sc, y + bh / 2, s["big"]["label"], color=T["text"], fontsize=px(40), weight="bold",
+        bg.text(x0 + 40 + (60 + 70 * len(str(s["big"]["value"]))) * sc, y + bh / 2, s["big"]["label"], color=T["text"], fontsize=px(40), weight="bold",
                 va="center", family=DISPLAY)
         y += bh + 18
     games = s["games"]
@@ -54,16 +54,20 @@ def render(s, out):
         bg.text(tx + 18 + bw / 2, ty + th / 2, res, color="#ffffff", fontsize=px(34), weight="bold", ha="center",
                 va="center", family=DISPLAY)
         # score
-        bg.text(tx + 36 + bw, ty + th / 2, f"{g['gf']}–{g['ga']}", color=T["text"], fontsize=px(36), weight="bold",
+        tight = th < 110 * sc   # short tiles (many games): score up, date below so they don't overlap
+        bg.text(tx + 36 + bw, ty + th * (0.40 if tight else 0.5), f"{g['gf']}–{g['ga']}", color=T["text"], fontsize=px(36), weight="bold",
                 va="center", family=DISPLAY)
         # opponent crest + H/A
         cr = _asset("logos", g.get("opp_id"))
         isz = th * 0.5
         if cr is not None:
             icon(fig, cr, tx + tw - 70 * sc - isz / 2, ty + th / 2, isz, z=30)
+        elif g.get("opp"):   # no crest in logos/: short opponent name instead
+            bg.text(tx + tw - 70 * sc, ty + th / 2, g["opp"], color=T["text-2"], fontsize=px(20), ha="right",
+                    va="center", weight="medium")
         bg.text(tx + tw - 24, ty + th / 2, "H" if g["home"] else "A", color=T["text-3"], fontsize=px(24),
                 ha="right", va="center", weight="medium")
-        bg.text(tx + 36 + bw, ty + th / 2 + th * 0.28, date.fromisoformat(g["date"]).strftime("%-d %b"),
+        bg.text(tx + 36 + bw, ty + th * (0.82 if tight else 0.78), date.fromisoformat(g["date"]).strftime("%-d %b"),
                 color=T["text-3"], fontsize=px(16), va="center")
     fig.savefig(out, dpi=100, facecolor=T["page"])
 
