@@ -33,3 +33,7 @@ b390daf54830cc8d7a3cdff50a0c9ab0  xpts_pinnacle.sql
 95a85a3d3e11f7c5475ef3939a5a1ae9  ko_ties.py
 7e4b1896cdedf4eb368a660aa400bb3f  before_after.py
 755d118f2a7eba7c97f81b79fc981fc3  run_in.py
+b33915655d740f8ae4111a49e8d599d3  all_time/README.md
+d01d540428bb550f97caf53bb4181d67  all_time/all_time_build.py
+b36d155324b81f0dc6d73dc6dc165a9e  all_time/all_time_race.py
+57cad84329fb695bd870d0a85d67b9cc  all_time/parse_openfootball.py
