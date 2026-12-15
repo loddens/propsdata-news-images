@@ -31,6 +31,7 @@ f195062401b097d74215a234646b7222  race_timeline.py
 c5e12cdb2aee016ef36e408efc484cbc  root_for.py
 755d118f2a7eba7c97f81b79fc981fc3  run_in.py
 2f66cc6fbdb745d771be82f356e6c34c  scenario_matrix.py
+aedf399c15e23dbd8f39a0f1c66caf4b  shootout.py
 7d8d37e4b46a5a05d6e2ac388b314aa0  stakes_grid.py
 abca643318985dc9599961dc3f90342a  table_chart.py
 9397f59eaeef3d55804853784aab80ee  title_decider.py
