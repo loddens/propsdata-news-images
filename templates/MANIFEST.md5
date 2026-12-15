@@ -30,3 +30,6 @@ af3f0638bdfc55579dd607c4a4066121  what_if_card.py
 b390daf54830cc8d7a3cdff50a0c9ab0  xpts_pinnacle.sql
 18f699079fefad374ece3cf146d0efcd  match_flow.py
 2f66cc6fbdb745d771be82f356e6c34c  scenario_matrix.py
+95a85a3d3e11f7c5475ef3939a5a1ae9  ko_ties.py
+7e4b1896cdedf4eb368a660aa400bb3f  before_after.py
+755d118f2a7eba7c97f81b79fc981fc3  run_in.py
