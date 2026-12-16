@@ -2,6 +2,7 @@ b33915655d740f8ae4111a49e8d599d3  all_time/README.md
 d01d540428bb550f97caf53bb4181d67  all_time/all_time_build.py
 b36d155324b81f0dc6d73dc6dc165a9e  all_time/all_time_race.py
 57cad84329fb695bd870d0a85d67b9cc  all_time/parse_openfootball.py
+6eb79d88ea44133f7264f9a09ac3b90e  all_time_gap.py
 7e4b1896cdedf4eb368a660aa400bb3f  before_after.py
 9814eb41d1cc48dc9163601dc97a536f  brand.py
 3e584d77dc18d98edc9d2347eca05a1c  change_card.py
@@ -26,6 +27,7 @@ c0eb1c41d84c6748fc2aa67d6c5c5ec5  news_sim.py
 b661960e7cfbe7c95f60d7d002be919b  position_dist.py
 184c2e094690a0f38051928f328732ac  projection_2col.py
 6a897a19c8a4eee094b1651876ee75ed  projection_table.py
+a5bc05a2fe85c0c2a351833e0bc9bc8d  pyramid_ladder.py
 f195062401b097d74215a234646b7222  race_timeline.py
 7dc9e0353cc3d9acf1a394c039cb7544  race_timeline.sql
 c5e12cdb2aee016ef36e408efc484cbc  root_for.py
@@ -39,5 +41,6 @@ abca643318985dc9599961dc3f90342a  table_chart.py
 f776fbfd0ae0dc96b439196413599b64  uefa_sim.py
 544159eff87bab5b60cb01baa5756edd  uefa_teams.json
 af3f0638bdfc55579dd607c4a4066121  what_if_card.py
+f9314ac92e0edce9f6ae65f357e589ca  win_or_bust.py
 1e20d43bad1e957b99a44b56f1a1f68c  xpts_chart.py
 b390daf54830cc8d7a3cdff50a0c9ab0  xpts_pinnacle.sql
