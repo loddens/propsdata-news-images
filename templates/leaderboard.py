@@ -70,10 +70,11 @@ def main(spec, out):
             mid = bx + bw / 2
             ax.plot([mid, mid], [36 + rh * i + 4, 36 + rh * (i + 1) - 4], color=T["border-inner"], lw=1)
             ln = bw / 2 * abs(v) / vmax
-            rbox(ax, mid if v >= 0 else mid - ln, y - bh / 2, max(ln, 4), bh,
-                 T["positive"] if v >= 0 else T["negative"], 4)
-            label = fmt.format(v)
-            col = T["positive-text"] if v >= 0 else T["negative-text"]
+            if v:
+                rbox(ax, mid if v >= 0 else mid - ln, y - bh / 2, max(ln, 4), bh,
+                     T["positive"] if v >= 0 else T["negative"], 4)
+            label = fmt.format(v) if v else "0"
+            col = (T["positive-text"] if v > 0 else T["negative-text"]) if v else T["text-2"]
         ax.text(aw, y, label, color=col, fontsize=px(26), va="center", ha="right", weight="bold", family=DISPLAY)
     fig.savefig(out, facecolor=T["page"])
 
