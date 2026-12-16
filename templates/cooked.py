@@ -8,7 +8,8 @@ Spec (JSON):
   "subtitle": "Relegation chance: 24 Aug → now", "date": "9 Dec 2026", "good": false,
   "then_label": "24 Aug", "now_label": "Now", "max": 1.0, "unit": "pct",
   "rows": [{"name": "Crystal Palace", "team_id": 7, "then": 0.31, "now": 0.70}, ...] }
-unit "pct" (0-1 shown as %) or "num" (plain numbers, set "min"/"max"). Usage: python cooked.py spec.json out.png
+unit "pct" (0-1 shown as %), "num" or "signed" (plain numbers, set "min"/"max", optional "ticks": [..] and
+"flat": moves smaller than this get a grey arrow). "odds": true adds 18+. Usage: python cooked.py spec.json out.png
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +38,7 @@ def fmt(v, unit):
 def render(s, out):
     unit = s.get("unit", "pct")
     fig, area, sc = frame(s.get("fmt", "x"), s.get("chip", ""), s.get("kicker", ""), s["title"], s.get("subtitle", ""),
-                          s.get("date", ""), odds=False, flag=_flag(s.get("flag")))
+                          s.get("date", ""), odds=s.get("odds", False), flag=_flag(s.get("flag")))
     W, H = fig.get_size_inches() * 100
     bg = fig.axes[0]
     x0, ytop, aw, ah = area[0] * W, (1 - area[1] - area[3]) * H, area[2] * W, area[3] * H
@@ -55,6 +56,9 @@ def render(s, out):
         v = lo + t * (hi - lo)
         bg.plot([X(v)] * 2, [ytop + head, ytop + ah - pad], color=T["fill"], lw=1, zorder=1)
         bg.text(X(v), ytop + head - 10, fmt(v, unit), color=T["text-3"], fontsize=px(15), ha="center", va="bottom")
+    for v in s.get("ticks", []) if unit != "pct" else ():
+        bg.plot([X(v)] * 2, [ytop + head, ytop + ah - pad], color=T["text-3"] if v == 0 else T["fill"], lw=1, zorder=1)
+        bg.text(X(v), ytop + head - 10, "0" if v == 0 else fmt(v, unit), color=T["text-3"], fontsize=px(15), ha="center", va="bottom")
     bg.text(x0 + aw - pad, ytop + head - 10, s.get("now_label", "Now"), color=T["text-2"], fontsize=px(15),
             ha="right", va="bottom", weight="semibold")
     n = len(rows)
@@ -68,7 +72,7 @@ def render(s, out):
         a, b = r["then"], r["now"]
         rise = b > a
         good_move = rise == s.get("good", True)
-        col = T["text-3"] if abs(b - a) < (0.02 if unit == "pct" else 0.5) else (T["positive"] if good_move else T["negative"])
+        col = T["text-3"] if abs(b - a) < s.get("flat", 0.02 if unit == "pct" else 0.5) else (T["positive"] if good_move else T["negative"])
         if abs(X(b) - X(a)) > isz * 0.6:
             bg.annotate("", xy=(X(b) - (isz * 0.5 if rise else -isz * 0.5), cy), xytext=(X(a), cy),
                         arrowprops=dict(arrowstyle="-|>", color=col, lw=2.4, mutation_scale=16), zorder=5)

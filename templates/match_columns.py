@@ -38,7 +38,8 @@ def main(spec, out):
     ax.axhline(big, color=T["hairline"], lw=1)
     n = len(ms); cw = w / n; mid = big + (h - big) * s.get("mid", 0.56)
     mu = max(m["up"] for m in ms); md = max(m["down"] for m in ms)
-    cs = min(cw * .8, 60); tw, th = cw * .56, min(cw * 1.5, (mid - big - cs) / (mu + .6) - 8)
+    cs = min(cw * .8, 60); tw, th = cw * .56, min(cw * 1.5, (mid - big - cs) / (mu + .6) - 8,
+                            (h - mid - cs * .5 - 52 - (44 if s.get("note") else 0)) / max(md, 1) - 8)
     for i, m in enumerate(ms):
         cx = cw * (i + .5)
         if i % 2 == 0:

@@ -7,7 +7,7 @@ b36d155324b81f0dc6d73dc6dc165a9e  all_time/all_time_race.py
 9814eb41d1cc48dc9163601dc97a536f  brand.py
 3e584d77dc18d98edc9d2347eca05a1c  change_card.py
 8bb5d44b42233b44e591534eb03fe516  clinch_groups.py
-1e04809bdfd288260605992565e28284  cooked.py
+9920734b42d2f4e924f36fe17ca79bb1  cooked.py
 0b48f128ad4b42459c1d2c6554905cb8  crest_scatter.py
 5732757728394cc872b18d883101ab8f  cut_line.py
 735f3cd0456b1e3d20012bbec9d0957a  dc_card.py
@@ -19,7 +19,7 @@ d9a6804a5bf6edb08146453809122b1d  game_state.py
 0ff25e6a3feea0cca3b1a134a425afa6  leaderboard.py
 872e65e38a29957880dc253a79044419  logo_icon.png.b64
 41c894183c7b3b969a5be6bb9aa35cab  logo_wordmark.png.b64
-9809f4542dc3bc79f45266552b3a6681  match_columns.py
+17ada83a1af8cd7773328d9647fa6892  match_columns.py
 18f699079fefad374ece3cf146d0efcd  match_flow.py
 91e3d5ffc61e18c5b66a02bab8b5c177  model_check.py
 03bd7a030547085776963a08bb5e6e64  model_check.sql
