@@ -6,6 +6,8 @@ Spec (JSON):
   "home": "Levante", "home_id": 2849, "away": "Alaves", "away_id": 2885, "score": "3-3",
   "max_min": 105, "levels": 2, "level_step": 46,   # optional: levels 3 + smaller step for goal-heavy games
   "goals": [{"min": 5, "home": true, "label": "Ratkov", "score": "1-0", "tag": ""}, ...],   # tag e.g. "pen"
+  "events": [{"min": 21, "home": true, "kind": "red", "label": "Conde off"}, {"min": 71, "home": false, "kind": "miss", "label": "Corpas pen, bar"}],
+  "span": {"from": 21, "to": 90, "label": "Castellon with 10 men"},   # optional: red stretch of the clock
   "list_title": "Three-goal leads not held, top-5 leagues",
   "list": [{"home": "Frosinone", "home_id": 2801, "away": "Inter", "away_id": 2697, "score": "4-4",
             "note": "Frosinone led 4-1", "date": "5 Dec"}] }
@@ -54,6 +56,9 @@ def render(s, out):
     mm = s.get("max_min", 100)
     pos = lambda m: lx0 + (lx1 - lx0) * min(m, mm) / mm
     bg.plot([lx0, lx1], [ty, ty], color=T["border-inner"], lw=3 * sc, zorder=5, solid_capstyle="round")
+    if s.get("span"):
+        sp = s["span"]
+        bg.plot([pos(sp["from"]), pos(sp["to"])], [ty, ty], color=T["negative"], lw=7 * sc, zorder=5.5, solid_capstyle="butt")
     for m, lab in ((0, "0'"), (45, "45'"), (90, "90'")):
         bg.plot([pos(m)] * 2, [ty - 8 * sc, ty + 8 * sc], color=T["text-3"], lw=2 * sc, zorder=6)
         bg.text(pos(m), ty + 14 * sc, lab, color=T["text-3"], fontsize=px(15), ha="center", va="top")
@@ -77,6 +82,21 @@ def render(s, out):
         if g.get("label"):
             bg.text(x, y1 + dy * 34 * sc, g["label"], color=T["text-3"], fontsize=px(15), ha=ha,
                     va="bottom" if up else "top")
+    for e in s.get("events", []):          # red card / missed penalty, on the team's own side of the clock
+        x, up = pos(e["min"]), e["home"]
+        dy = -1 if up else 1
+        y1 = ty + dy * e.get("h", 60) * sc
+        bg.plot([x, x], [ty, y1], color=T["text-3"], lw=2 * sc, zorder=6)
+        if e["kind"] == "red":
+            rbox(bg, x - 11 * sc, y1 + (dy * 32 * sc if up else 0), 22 * sc, 32 * sc, T["negative"], 4, zorder=9)
+        else:
+            rbox(bg, x - 17 * sc, y1 if not up else y1 - 34 * sc, 34 * sc, 34 * sc, T["fill-strong"], 17 * sc, zorder=9)
+            bg.text(x, y1 + dy * 17 * sc, "×", color=T["negative-text"], fontsize=px(26), weight="bold", ha="center", va="center", zorder=10)
+        bg.text(x, y1 + dy * 44 * sc, e.get("label", ""), color=T["text-2"], fontsize=px(16), ha="center",
+                va="bottom" if up else "top", linespacing=1.25)
+    if s.get("span"):
+        bg.text(X + WW / 2, Y + h1 - 44 * sc, s["span"].get("label", ""), color=T["negative-text"], fontsize=px(22),
+                weight="semibold", ha="center", va="center")
     if not has_list:
         fig.savefig(out, dpi=100, facecolor=T["page"]); return
     # list panel
