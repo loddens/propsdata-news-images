@@ -246,7 +246,7 @@ def render(s, out):
     Y = lambda v: cy1 - v / vmax * (cy1 - cy0)
     step = (cx1 - cx0) / n; bw = step * 0.66
     st = 1 if vmax <= 6 else 2 if vmax <= 12 else 5 if vmax <= 30 else 10
-    for t in range(0, int(math.ceil(vmax)) + 1, st):
+    for t in range(0, int(math.floor(vmax)) + 1, st):
         bg.plot([cx0, cx1], [Y(t), Y(t)], color=T["hairline"], lw=1, zorder=2)
         bg.text(cx0 - 10, Y(t), str(t), color=T["text-3"], fontsize=px(13), ha="right", va="center")
     xs = []
