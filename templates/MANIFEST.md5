@@ -16,6 +16,7 @@ b36d155324b81f0dc6d73dc6dc165a9e  all_time/all_time_race.py
 b492ff60f37ff0ec8768aa5ed77368aa  form_strip.py
 d9a6804a5bf6edb08146453809122b1d  game_state.py
 95a85a3d3e11f7c5475ef3939a5a1ae9  ko_ties.py
+8a190ee37450bc77e5def5dbe9429c2d  late_goals.py
 7f01d27e8ea07f6274e043b1a20f1e85  leaderboard.py
 f197a74f01a2bc9af20c4daedf206155  line_history.py
 872e65e38a29957880dc253a79044419  logo_icon.png.b64
