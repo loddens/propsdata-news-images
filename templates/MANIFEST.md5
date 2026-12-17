@@ -48,7 +48,7 @@ abca643318985dc9599961dc3f90342a  table_chart.py
 59d8829a463cd39b7df921129e758fca  tiebreak_bars.py
 9397f59eaeef3d55804853784aab80ee  title_decider.py
 91c21f59ccd3f006a511f6e14251be41  uefa_data.csv
-f776fbfd0ae0dc96b439196413599b64  uefa_sim.py
+d17e0691090ef717b8dd1db1ff538d42  uefa_sim.py
 544159eff87bab5b60cb01baa5756edd  uefa_teams.json
 af3f0638bdfc55579dd607c4a4066121  what_if_card.py
 f9314ac92e0edce9f6ae65f357e589ca  win_or_bust.py

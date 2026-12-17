@@ -8,12 +8,13 @@ Knockout: strengths fitted per competition from the sweep probabilities; draw fo
 (seeded halves random). Output: sim_out.json with per-country mean season coefficient, top-2 (EPS) probability,
 projected five-year rank distribution.
 """
-import json, csv, random, math, collections
+import json, csv, random, math, collections, sys
 import numpy as np
 
 N = 20000
 random.seed(7); rng = np.random.default_rng(7)
-rows = json.load(open("fixtures.json"))
+SRC = sys.argv[1] if len(sys.argv) > 1 else "fixtures.json"; OUT = sys.argv[2] if len(sys.argv) > 2 else "sim_out.json"
+rows = json.load(open(SRC))
 for x in rows:
     for k in ("p_home", "p_draw", "p_away"):
         if x[k] is not None: x[k] = float(x[k])
@@ -37,7 +38,7 @@ ROUND = {30: 1.5, 32: 1.0, 34: 0.5}
 
 
 def fit(comp):
-    fx = [x for x in rows if x["league_id"] == comp and x["hg"] is None and x["p_home"] is not None]
+    fx = [x for x in rows if x["league_id"] == comp and x["p_home"] is not None]  # played matches may keep their pre-match probabilities, so a finished league phase still has strengths
     teams = sorted({t for x in rows if x["league_id"] == comp for t in (x["h"], x["a"])})
     ix = {t: i for i, t in enumerate(teams)}
     A, b = [], []
@@ -83,16 +84,16 @@ comps = {}
 for c in (30, 32, 34):
     r, hfa = fit(c)
     teams = list(r)
-    base = collections.Counter(); gd = collections.Counter()
+    base = collections.Counter(); gd = collections.Counter(); gf = collections.Counter()
     rem = []
     for x in rows:
         if x["league_id"] != c: continue
         if x["hg"] is not None:
             for t, g, o in ((x["h"], x["hg"], x["ag"]), (x["a"], x["ag"], x["hg"])):
-                base[t] += 3 if g > o else 1 if g == o else 0; gd[t] += g - o
+                base[t] += 3 if g > o else 1 if g == o else 0; gd[t] += g - o; gf[t] += g
         else:
             rem.append(x)
-    comps[c] = dict(r=r, hfa=hfa, teams=teams, base=base, gd=gd, rem=rem)
+    comps[c] = dict(r=r, hfa=hfa, teams=teams, base=base, gd=gd, gf=gf, rem=rem)
 
 SNAP = "2026-11-26T21:57"  # UEFA snapshot time (uefa_data.csv); results after it are added here
 post = collections.Counter()
@@ -101,7 +102,8 @@ for x in rows:
         post[tm[x["h"]][0]] += 2 if x["hg"] > x["ag"] else 1 if x["hg"] == x["ag"] else 0
         post[tm[x["a"]][0]] += 2 if x["ag"] > x["hg"] else 1 if x["hg"] == x["ag"] else 0
 for k in post:
-    if k in U: U[k]["pts"] += post[k]
+    if k in U:
+        U[k]["pts"] += post[k]; U[k]["five"] += post[k] / U[k]["clubs"]  # five-year total must include the same results
 codes = list(U)
 season = {k: [] for k in codes}
 top2 = collections.Counter(); rankpos = {k: collections.Counter() for k in codes}
@@ -117,7 +119,7 @@ for it in range(N):
                 tbl[x["h"]] += 1; tbl[x["a"]] += 1; add[x["h"]] += 1; add[x["a"]] += 1
             else:
                 tbl[x["a"]] += 3; add[x["a"]] += 2
-        order = sorted(d["teams"], key=lambda t: (-tbl[t], -d["gd"][t], random.random()))
+        order = sorted(d["teams"], key=lambda t: (-tbl[t], -d["gd"][t], -d["gf"][t], random.random()))
         for i, t in enumerate(order):
             add[t] += BONUS[c][i] - (6 if c == 30 else 0)
         r = d["r"]; hfa = d["hfa"]
@@ -152,12 +154,12 @@ for it in range(N):
 out = []
 for k in codes:
     s = np.array(season[k])
-    out.append(dict(code=k, name=U[k]["name"], now=round(U[k]["pts"] / U[k]["clubs"], 3), mean=round(float(s.mean()), 3),
+    out.append(dict(code=k, name=U[k]["name"], now=round(U[k]["pts"] / U[k]["clubs"], 3), five_now=round(U[k]["five"], 3), five_mean=round(U[k]["five"] - U[k]["pts"] / U[k]["clubs"] + float(s.mean()), 3), clubs=U[k]["clubs"], added=post[k], mean=round(float(s.mean()), 3),
                     p10=round(float(np.percentile(s, 10)), 3), p90=round(float(np.percentile(s, 90)), 3),
                     eps=round(top2[k] / N, 4),
                     rank_mode=rankpos[k].most_common(1)[0][0],
                     rank_dist={p: round(n / N, 4) for p, n in sorted(rankpos[k].items())}))
 out.sort(key=lambda o: -o["mean"])
-json.dump(out, open("sim_out.json", "w"), indent=1)
+json.dump(out, open(OUT, "w"), indent=1)
 for o in out[:12]:
     print(f'{o["code"]} now {o["now"]:.3f} mean {o["mean"]:.3f} ({o["p10"]:.2f}-{o["p90"]:.2f}) EPS {o["eps"]*100:.1f}%')
