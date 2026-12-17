@@ -1,7 +1,7 @@
 """Most likely knockout ties (X format, 1200x1500): two crests per row, names, thin bar and chance.
 Data: news_sim.py with "ko_pairs": true (ko.playoff / ko.round_of_16). Built 15 Dec 2026 (ko_matchups).
 Spec (JSON): {fmt?: "x", flag?: "eu", chip, kicker?, title, subtitle, date, value_label: "Chance",
- max?: 0.15 (full bar), rows: [{a, a_id, b, b_id, p}, ...]}   ids = PropsData team ids -> logos/<id>.png
+ max?: 0.15 (full bar), rows: [{a, a_id, b, b_id, p, label? (shown instead of p as %)}, ...]}   ids = PropsData team ids -> logos/<id>.png
 Usage: python3 ko_ties.py spec.json out.png"""
 import json, os, sys
 from brand import *
@@ -35,7 +35,7 @@ def render(s, out):
         bg.text(x0 + 24 + isz * 2.4, cy, f"{r['a']} v {r['b']}", color=T["text"], fontsize=px(23), va="center", weight="semibold")
         rbox(bg, bx, cy - 7, bw, 14, T["fill"], 4)
         rbox(bg, bx, cy - 7, max(bw * min(r["p"] / mx, 1), 6), 14, T["positive"], 4)
-        bg.text(x0 + aw - 24, cy, f"{r['p'] * 100:.1f}%", color=T["text"], fontsize=px(26), va="center", ha="right",
+        bg.text(x0 + aw - 24, cy, r.get("label") or f"{r['p'] * 100:.1f}%", color=T["text"], fontsize=px(26), va="center", ha="right",
                 weight="bold", family=DISPLAY)
     fig.savefig(out, dpi=100, facecolor=T["page"])
 
