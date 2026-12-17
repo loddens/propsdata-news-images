@@ -1,6 +1,6 @@
 """Stacked bar per team: share of playing time ahead / level / behind (PropsData poster style, X format).
 Usage: python3 game_state.py spec.json out.png   (logos/ and flags/ next to this file, see README)
-spec: {fmt?: "tall", chip, kicker?, title, subtitle, date, flag?, value_label: "Min ahead",
+spec: {fmt?: "tall", chip, kicker?, title, subtitle, date, flag?, value_label: "Min ahead", value_key?: "ahead"|"level"|"behind",
        highlight?: team_id, rows: [{name, team_id, ahead, level, behind}]}  (minutes; sorted by caller)
 """
 import json, sys, os
@@ -44,7 +44,7 @@ def main(spec, out):
         for k, c in cols:
             d = bw * r[k] / tot
             ax.barh(y, d - 2, left=x, height=rh * 0.52, color=c, lw=0, zorder=2); x += d
-        ax.text(aw, y, str(r["ahead"]), color=T["text"], fontsize=px(28), va="center", ha="right", weight="bold",
+        ax.text(aw, y, str(r[s.get("value_key", "ahead")]), color=T["text"], fontsize=px(28), va="center", ha="right", weight="bold",
                 family=DISPLAY)
     fig.savefig(out, facecolor=T["page"])
 

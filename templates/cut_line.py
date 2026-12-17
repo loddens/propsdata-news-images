@@ -8,11 +8,12 @@ Spec (JSON):
 { "fmt": "x", "flag": "eu", "chip": "Champions League", "title": "How many points for the top 8?",
   "subtitle": "...", "date": "9 Dec 2026", "before_label": "Before Tuesday",
   "panels": [{"label": "Top 8 (last 16)", "rows": [{"pts": 15, "now": 0.495, "before": 0.269}, ...]}, ...] }
+A row may have "team_id" instead of "pts": the club crest is drawn under the bar (chance per club of reaching a total).
 Usage: python3 cut_line.py spec.json out.png
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from brand import frame, panel, px, T, rbox, load_png  # noqa: E402
+from brand import frame, panel, px, T, rbox, load_png, icon  # noqa: E402
 
 
 def _asset(kind, key):
@@ -68,6 +69,9 @@ def main(spec, out):
                 if d != 0:
                     ax.text(cx, topy - 2, f"{'▲' if d > 0 else '▼'}{abs(d)}%", ha="center", va="center", fontsize=px(17),
                             color=T["positive-text"] if d > 0 else T["negative-text"], weight="medium")
+            if r.get("team_id") is not None:
+                icon(fig, _asset("logos", r["team_id"]), inner[0] * W + cx, (1 - inner[1] - inner[3]) * H + base + 34, 46, z=30)
+                continue
             ax.text(cx, base + 30, f"{r['pts']} pts", color=T["text-2"], fontsize=px(21), ha="center", va="center")
     fig.savefig(out, dpi=100, facecolor=T["page"])
 
