@@ -51,3 +51,4 @@ b390daf54830cc8d7a3cdff50a0c9ab0  xpts_pinnacle.sql
 a8251e2a34d620c7fc58b9639eac04b2  ko_ties.py
 3d9cd286767809a74bddc0766645ec54  season_positions.py
 57f39f248eeab1f6e42c609086f5c0f2  record_chase.py
+59d8829a463cd39b7df921129e758fca  tiebreak_bars.py
