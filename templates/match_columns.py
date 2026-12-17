@@ -51,10 +51,12 @@ def main(spec, out):
         ax.text(cx, mid + cs * .5 + 18, "H" if m["home"] else "A", color=T["text-3"], fontsize=px(17), ha="center", va="center")
         if s.get("solid"):      # large counts: one bar per side with the number on it
             u, d = m["up"] * (th + 8), m["down"] * (th + 8)
-            rbox(ax, cx - tw / 2, mid - cs * .5 - 14 - u, tw, u, uc, 6)
-            rbox(ax, cx - tw / 2, mid + cs * .5 + 42, tw, d, dc, 6)
+            if m["up"]:
+                rbox(ax, cx - tw / 2, mid - cs * .5 - 14 - u, tw, u, uc, 6)
+            if m["down"]:
+                rbox(ax, cx - tw / 2, mid + cs * .5 + 42, tw, d, dc, 6)
             for v, yy in ((m["up"], mid - cs * .5 - 14 - u + 22), (m["down"], mid + cs * .5 + 42 + d - 22)):
-                ax.text(cx, yy, str(v), color="#ffffff", fontsize=px(22), ha="center", va="center", weight="bold", family=DISPLAY)
+                ax.text(cx, yy, str(v) if v else "", color="#ffffff", fontsize=px(22), ha="center", va="center", weight="bold", family=DISPLAY)
             continue
         for k in range(m["up"]):
             rbox(ax, cx - tw / 2, mid - cs * .5 - 14 - (k + 1) * (th + 8), tw, th, uc, 6)
